@@ -82,7 +82,11 @@ final class WebServiceCommandTest extends TestCase
             $this->assertSame(0, Artisan::call('znuny:webservice', ['--routes' => 'generic-ticket-connector', '--output' => $file]));
 
             $this->assertSame('/Ticket/Search', $this->routes(SymfonyYaml::parseFile($file))['TicketSearch']);
-            $this->assertStringContainsString('Admin::WebService::Add', Artisan::output());
+            $output = Artisan::output();
+
+            // Znuny's console is bin/znuny.Console.pl from 7.5 and bin/otrs.Console.pl before.
+            $this->assertStringContainsString('bin/znuny.Console.pl Admin::WebService::Add', $output);
+            $this->assertStringContainsString('bin/otrs.Console.pl before Znuny 7.5', $output);
         } finally {
             @unlink($file);
         }

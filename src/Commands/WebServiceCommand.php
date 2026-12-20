@@ -125,7 +125,8 @@ class WebServiceCommand extends Command
 
         $this->info("Wrote the web service definition to [{$output}].");
         $this->line('Import it in Znuny under Admin → Web Services → Add Web Service → Import web service, or on the Znuny server with:');
-        $this->line("  bin/otrs.Console.pl Admin::WebService::Add --name <name> --source-path {$output}");
+        $this->line("  bin/znuny.Console.pl Admin::WebService::Add --name <name> --source-path {$output}");
+        $this->line('The script is bin/otrs.Console.pl before Znuny 7.5.');
 
         if ($endpoint !== null) {
             $this->line("Znuny will send webhooks to [{$endpoint}].");

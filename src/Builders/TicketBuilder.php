@@ -462,7 +462,7 @@ class TicketBuilder
     }
 
     /**
-     * Znuny reads search dates in its OTRSTimeZone.
+     * Znuny reads search dates in its time zone.
      */
     protected function znunyTime(DateTimeInterface $date): string
     {

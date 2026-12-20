@@ -125,7 +125,7 @@ final class ZnunyIntegrationTest extends TestCase
     }
 
     /**
-     * The OTRSTimeZone of the Znuny under test.
+     * The time zone of the Znuny under test.
      */
     private function timezone(): string
     {

@@ -14,8 +14,8 @@ sub Load {
     $Self->{DatabasePw}   = 'znuny';
     $Self->{DatabaseDSN}  = "DBI:mysql:database=$Self->{Database};host=$Self->{DatabaseHost};";
 
-    # The image installs Znuny to /opt/otrs; Znuny 7 defaults to /opt/znuny.
-    $Self->{Home} = '/opt/otrs';
+    # The Dockerfile replaces /opt/znuny with /opt/otrs for Znuny 6, which lives there.
+    $Self->{Home} = '/opt/znuny';
 
     $Self->{FQDN}       = 'localhost';
     $Self->{SystemID}   = '10';
@@ -26,7 +26,7 @@ sub Load {
     $Self->{CheckEmailAddresses} = 0;
 
     $Self->{'LogModule'}          = 'Kernel::System::Log::File';
-    $Self->{'LogModule::LogFile'} = '/opt/otrs/var/log/znuny.log';
+    $Self->{'LogModule::LogFile'} = '/opt/znuny/var/log/znuny.log';
 
     return 1;
 }

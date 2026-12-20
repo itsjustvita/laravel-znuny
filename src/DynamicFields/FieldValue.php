@@ -18,7 +18,7 @@ final class FieldValue
      * a field's type, so such a field is declared with 'type' => 'date' in znuny.dynamic_fields
      * and gets the day the date names. Booleans become 1 or 0, lists are converted item by item.
      *
-     * @param  string  $timezone  Znuny's OTRSTimeZone
+     * @param  string  $timezone  Znuny's time zone
      * @param  array<array-key, mixed>  $definitions  the znuny.dynamic_fields config
      */
     public static function forZnuny(string $field, mixed $value, string $timezone, array $definitions): mixed

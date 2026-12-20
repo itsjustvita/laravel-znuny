@@ -165,6 +165,11 @@ final class ConnectionConfigTest extends TestCase
             'the session header in lower case' => [['headers' => ['x-otrs-header-sessionid' => 'x']], 'cannot set the header [x-otrs-header-sessionid]'],
             'the login header' => [['headers' => ['X-OTRS-Header-UserLogin' => 'x']], 'cannot set the header [X-OTRS-Header-UserLogin]'],
             'the customer login header' => [['headers' => ['X-OTRS-Header-CustomerUserLogin' => 'x']], 'cannot set the header [X-OTRS-Header-CustomerUserLogin]'],
+            // Znuny 7.5 reads them under a second name as well, and that one wins.
+            'the password header by its Znuny 7.5 name' => [['headers' => ['X-ZNUNY-Header-Password' => 'x']], 'cannot set the header [X-ZNUNY-Header-Password]'],
+            'the session header by its Znuny 7.5 name in lower case' => [['headers' => ['x-znuny-header-sessionid' => 'x']], 'cannot set the header [x-znuny-header-sessionid]'],
+            'the login header by its Znuny 7.5 name' => [['headers' => ['X-ZNUNY-Header-UserLogin' => 'x']], 'cannot set the header [X-ZNUNY-Header-UserLogin]'],
+            'the customer login header by its Znuny 7.5 name' => [['headers' => ['X-ZNUNY-Header-CustomerUserLogin' => 'x']], 'cannot set the header [X-ZNUNY-Header-CustomerUserLogin]'],
         ];
     }
 
@@ -401,7 +406,7 @@ final class ConnectionConfigTest extends TestCase
     public function test_abbreviations_and_offsets_are_not_accepted_as_time_zone(string $timezone): void
     {
         $this->expectException(ZnunyConfigurationException::class);
-        $this->expectExceptionMessage("Znuny connection [default] has invalid [timezone] value [{$timezone}]. Use the IANA name of Znuny's OTRSTimeZone");
+        $this->expectExceptionMessage("Znuny connection [default] has invalid [timezone] value [{$timezone}]. Use the IANA name of Znuny's time zone, e.g. UTC or Europe/Berlin, as its setting ZnunyTimeZone (OTRSTimeZone before Znuny 7.5) shows it");
 
         $this->make(['timezone' => $timezone]);
     }
@@ -432,7 +437,7 @@ final class ConnectionConfigTest extends TestCase
     }
 
     /**
-     * Znuny offers these names for OTRSTimeZone, but PHP reads them as fixed offsets without daylight saving time.
+     * Znuny offers these names for its time zone, but PHP reads them as fixed offsets without daylight saving time.
      */
     #[DataProvider('legacyZoneNames')]
     public function test_legacy_zone_names_znuny_offers_are_mapped_to_their_region(string $name, string $zone, int $winter, int $summer): void

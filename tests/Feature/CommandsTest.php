@@ -86,7 +86,9 @@ final class CommandsTest extends TestCase
 
         $this->artisan('znuny:test-connection')
             ->expectsOutputToContain('Znuny returns dates in UTC+01:00, but the time zone [UTC] of this connection is UTC+00:00')
-            ->expectsOutputToContain('ZNUNY_TIMEZONE')
+            // One expectation for the hint: Laravel 12 matches a line of output against one only.
+            // The hint names the package's setting and both names Znuny has had for its own.
+            ->expectsOutputToContain("'timezone' (ZNUNY_TIMEZONE) to Znuny's time zone, which its system configuration shows as ZnunyTimeZone (OTRSTimeZone before Znuny 7.5)")
             ->assertExitCode(1);
     }
 

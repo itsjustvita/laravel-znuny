@@ -32,7 +32,7 @@ final readonly class Article
     ) {}
 
     /**
-     * @param  string  $timezone  Znuny's OTRSTimeZone, in which it returns dates
+     * @param  string  $timezone  Znuny's time zone, in which it returns dates
      * @param  array<string, mixed>  $data
      */
     public static function fromZnunyResponse(array $data, string $timezone = 'UTC'): self

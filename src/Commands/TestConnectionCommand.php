@@ -54,7 +54,8 @@ class TestConnectionCommand extends Command
         if ($mismatch !== null) {
             $this->error("Znuny connection [{$name}] FAILED: {$mismatch}");
             $this->line(
-                "Set 'timezone' (ZNUNY_TIMEZONE) to Znuny's OTRSTimeZone, which you find in its system configuration. "
+                "Set 'timezone' (ZNUNY_TIMEZONE) to Znuny's time zone, which its system configuration shows as "
+                .'ZnunyTimeZone (OTRSTimeZone before Znuny 7.5). '
                 .'If it is already set to that, the clocks of this server and Znuny differ.'
             );
 
@@ -152,7 +153,7 @@ class TestConnectionCommand extends Command
     /**
      * "Age" is the absolute distance between "Created" and now. It shrinks when "Created" lies
      * in Znuny's future, which happens in the hour that repeats when daylight saving time ends
-     * and after OTRSTimeZone was changed. Such a ticket says nothing about the time zone.
+     * and after Znuny's time zone was changed. Such a ticket says nothing about the time zone.
      *
      * @param  array<array-key, mixed>  $ticket
      */

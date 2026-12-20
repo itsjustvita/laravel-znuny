@@ -4,6 +4,25 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-20
+
+Znuny 7.5 and PHP 8.6. The package's API is unchanged.
+
+### Added
+
+- Znuny 7.5 is tested: CI runs the integration suite against Znuny 7.5.2, and against 6.5.27 for the 6.5 line. The package's requests needed no change; Znuny 7.5 ships the same ten operations.
+- PHP 8.6 is tested, with Laravel 13.
+- The README says what Znuny 6.5.27 and 7.5.1 no longer accept from a customer user in `TicketCreate` and `TicketUpdate`.
+
+### Fixed
+
+- `options.headers` also rejects the authentication headers under their second name: `X-ZNUNY-Header-UserLogin`, `-CustomerUserLogin`, `-Password` and `-SessionID`. Znuny 7.5 reads them in addition to `X-OTRS-Header-*` and lets them win, so a configured one would have replaced the authentication of the connection. The package keeps sending `X-OTRS-Header-*`, which every Znuny version reads.
+- The package names what Znuny 7.5 renamed. The hint of `znuny:test-connection` and the error for an invalid `timezone` say `ZnunyTimeZone` (`OTRSTimeZone` before Znuny 7.5), and `znuny:webservice` prints the import command with `bin/znuny.Console.pl` (`bin/otrs.Console.pl` before Znuny 7.5). The README and the comments of the config file follow; their example URLs use `/znuny/`, the path a Znuny 7 answers under by default, and say where it is `/otrs/`.
+
+### Changed
+
+- The integration suite builds Znuny from the official release tarball (`tests/Integration/docker/Dockerfile`) instead of pulling a community image: that image's project has been archived and has neither Znuny 7.5 nor 6.5.27. Every release runs in the directory and under the URL path it defaults to, so CI covers `/znuny/` as well as `/otrs/`. A CI job now fails when a test of the suite is skipped.
+
 ## [1.0.1] - 2026-11-27
 
 ### Security
@@ -242,7 +261,8 @@ Works out of the box with the `GenericTicketConnectorREST` example web service t
 
 - Initial release.
 
-[Unreleased]: https://github.com/itsjustvita/laravel-znuny/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/itsjustvita/laravel-znuny/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/itsjustvita/laravel-znuny/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/itsjustvita/laravel-znuny/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/itsjustvita/laravel-znuny/compare/v0.4.0...v1.0.0
 [0.4.0]: https://github.com/itsjustvita/laravel-znuny/compare/v0.3.2...v0.4.0

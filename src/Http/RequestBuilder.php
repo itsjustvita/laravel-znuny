@@ -21,6 +21,16 @@ final class RequestBuilder
         'Password' => 'X-OTRS-Header-Password',
     ];
 
+    /**
+     * Znuny copies a header named by one of these prefixes and a key of AUTH_HEADERS into the
+     * request data, over the request body: X-OTRS-Header-* in every version and, from 7.5,
+     * X-ZNUNY-Header-* as well, which then wins over the former. The package sends the
+     * first, which every version reads.
+     *
+     * @var list<string>
+     */
+    public const AUTH_HEADER_PREFIXES = ['X-OTRS-Header-', 'X-ZNUNY-Header-'];
+
     public function __construct(
         private readonly ConnectionConfig $config,
     ) {}

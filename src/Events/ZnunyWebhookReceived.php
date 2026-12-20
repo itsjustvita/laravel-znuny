@@ -32,7 +32,7 @@ final readonly class ZnunyWebhookReceived
     /**
      * The ticket sent along by Znuny's Ticket::Generic invoker, if any.
      *
-     * @param  string|null  $timezone  Znuny's OTRSTimeZone, in which the payload's dates are given;
+     * @param  string|null  $timezone  Znuny's time zone, in which the payload's dates are given;
      *                                 defaults to the one configured for the default connection
      */
     public function ticket(?string $timezone = null): ?Ticket

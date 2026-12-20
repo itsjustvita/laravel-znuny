@@ -66,11 +66,11 @@ class TicketInputMapper
     ];
 
     /**
-     * A DateTimeInterface as pending time becomes the date parts Znuny reads in its
-     * OTRSTimeZone; seconds are dropped. Arrays such as ['Diff' => 60] pass through.
+     * A DateTimeInterface as pending time becomes the date parts Znuny reads in its time
+     * zone; seconds are dropped. Arrays such as ['Diff' => 60] pass through.
      *
      * @param  array<string, mixed>  $input
-     * @param  string  $timezone  Znuny's OTRSTimeZone
+     * @param  string  $timezone  Znuny's time zone
      * @return array<string, mixed>
      */
     public static function mapTicket(array $input, string $timezone = 'UTC'): array
@@ -114,7 +114,7 @@ class TicketInputMapper
      * Dates are sent in Znuny's format and time zone, see FieldValue.
      *
      * @param  array<string, mixed>  $input  name => value
-     * @param  string  $timezone  Znuny's OTRSTimeZone
+     * @param  string  $timezone  Znuny's time zone
      * @param  array<array-key, mixed>  $definitions  the znuny.dynamic_fields config
      * @return list<array{Name: string, Value: mixed}>
      */

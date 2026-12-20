@@ -11,7 +11,7 @@ final readonly class DynamicField
 
     /**
      * @param  array<string, mixed>  $attributes  raw Znuny fields
-     * @param  string  $timezone  Znuny's OTRSTimeZone, in which it returns the dates of date fields
+     * @param  string  $timezone  Znuny's time zone, in which it returns the dates of date fields
      */
     public function __construct(
         public string $name,
@@ -22,7 +22,7 @@ final readonly class DynamicField
 
     /**
      * @param  array<string, mixed>  $data
-     * @param  string  $timezone  Znuny's OTRSTimeZone
+     * @param  string  $timezone  Znuny's time zone
      */
     public static function fromZnunyResponse(array $data, string $timezone = 'UTC'): self
     {

@@ -20,7 +20,7 @@ composer install
 
 ## Checks
 
-Every pull request has to pass these; CI runs them on PHP 8.3 to 8.5 and Laravel 12 and 13:
+Every pull request has to pass these; CI runs them on PHP 8.3 to 8.6 and Laravel 12 and 13:
 
 ```bash
 vendor/bin/phpunit        # unit and feature tests
@@ -30,7 +30,7 @@ vendor/bin/pint           # code style
 
 ## The integration suite
 
-The package is tested against real Znuny instances, versions 6.5 to 7.3. A change to how the package talks to Znuny needs a test there. `tests/Integration/README.md` explains how to start Znuny in Docker and run the suite; CI runs it on every pull request that touches the code.
+The package is tested against real Znuny instances, versions 6.5 to 7.5. A change to how the package talks to Znuny needs a test there. `tests/Integration/README.md` explains how to start Znuny in Docker and run the suite; CI runs it on every pull request that touches the code.
 
 Claims about Znuny's behaviour should rest on Znuny's source or on a test against a real instance, and say which.
 

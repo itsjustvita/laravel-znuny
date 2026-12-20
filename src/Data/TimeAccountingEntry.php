@@ -28,7 +28,7 @@ final readonly class TimeAccountingEntry
 
     /**
      * @param  array<string, mixed>  $data
-     * @param  string  $timezone  Znuny's OTRSTimeZone, in which it returns dates
+     * @param  string  $timezone  Znuny's time zone, in which it returns dates
      */
     public static function fromZnunyResponse(array $data, string $timezone = 'UTC'): self
     {
