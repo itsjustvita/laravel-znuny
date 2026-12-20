@@ -18,9 +18,13 @@ services:
       retries: 30
 
   znuny:
-    image: ${ZNUNY_IMAGE:-cygnusnetworks/znuny:7.3.8}
-    # The community image is only published for amd64; Apple Silicon runs it emulated.
-    platform: ${ZNUNY_PLATFORM:-linux/amd64}
+    # Built from Znuny's release tarball, see Dockerfile.
+    build:
+      context: .
+      args:
+        ZNUNY_VERSION: ${ZNUNY_VERSION:-7.5.2}
+        ZNUNY_NAME: ${ZNUNY_NAME:-znuny}
+    image: laravel-znuny-integration:${ZNUNY_VERSION:-7.5.2}
     depends_on:
       db:
         condition: service_healthy
@@ -28,5 +32,3 @@ services:
       - "8080:80"
     extra_hosts:
       - "host.docker.internal:host-gateway"
-    # Kernel/Config.pm is copied in by setup.sh: the entrypoint changes its permissions,
-    # which fails on a read-only bind mount.

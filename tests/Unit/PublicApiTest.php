@@ -15,7 +15,7 @@ use Symfony\Component\Finder\Finder;
  */
 final class PublicApiTest extends TestCase
 {
-    private const NAMESPACE = 'ItsJustVita\\LaravelZnuny\\';
+    private const ROOT_NAMESPACE = 'ItsJustVita\\LaravelZnuny\\';
 
     private const PUBLIC_CLASSES = [
         'Builders\TicketBuilder',
@@ -95,7 +95,7 @@ final class PublicApiTest extends TestCase
 
         foreach (Finder::create()->files()->name('*.php')->in(__DIR__.'/../../src') as $file) {
             $name = str_replace('/', '\\', substr($file->getRelativePathname(), 0, -4));
-            $class = self::NAMESPACE.$name;
+            $class = self::ROOT_NAMESPACE.$name;
 
             $this->assertTrue(
                 class_exists($class) || interface_exists($class) || trait_exists($class) || enum_exists($class),
@@ -130,7 +130,7 @@ final class PublicApiTest extends TestCase
         $internal = [];
 
         foreach (self::PUBLIC_CLASSES as $name) {
-            $class = new ReflectionClass(self::NAMESPACE.$name);
+            $class = new ReflectionClass(self::ROOT_NAMESPACE.$name);
             $members = [];
 
             foreach ($class->getMethods(ReflectionMethod::IS_PUBLIC) as $method) {

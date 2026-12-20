@@ -28,7 +28,7 @@ use Znuny;
  */
 final class SecretsInStackTracesTest extends TestCase
 {
-    private const NAMESPACE = 'ItsJustVita\\LaravelZnuny\\';
+    private const ROOT_NAMESPACE = 'ItsJustVita\\LaravelZnuny\\';
 
     private const PASSWORD = 'pw-9f3c-top-secret';
 
@@ -202,7 +202,7 @@ final class SecretsInStackTracesTest extends TestCase
         $marked = 0;
 
         foreach (Finder::create()->files()->name('*.php')->in(__DIR__.'/../../src') as $file) {
-            $class = new ReflectionClass(self::NAMESPACE.str_replace('/', '\\', substr($file->getRelativePathname(), 0, -4)));
+            $class = new ReflectionClass(self::ROOT_NAMESPACE.str_replace('/', '\\', substr($file->getRelativePathname(), 0, -4)));
 
             foreach ($class->getMethods() as $method) {
                 if ($method->getDeclaringClass()->getName() !== $class->getName()) {
@@ -243,13 +243,13 @@ final class SecretsInStackTracesTest extends TestCase
             foreach ($current->getTrace() as $frame) {
                 $class = $frame['class'] ?? '';
 
-                if (! str_starts_with($class, self::NAMESPACE) || str_starts_with($class, self::NAMESPACE.'Tests\\')) {
+                if (! str_starts_with($class, self::ROOT_NAMESPACE) || str_starts_with($class, self::ROOT_NAMESPACE.'Tests\\')) {
                     continue;
                 }
 
                 foreach (array_values($frame['args'] ?? []) as $position => $argument) {
                     if ($this->holdsSecret($argument)) {
-                        $found[] = sprintf('%s%s%s() argument %d', substr($class, strlen(self::NAMESPACE)), $frame['type'] ?? '::', $frame['function'], $position + 1);
+                        $found[] = sprintf('%s%s%s() argument %d', substr($class, strlen(self::ROOT_NAMESPACE)), $frame['type'] ?? '::', $frame['function'], $position + 1);
                     }
                 }
             }
@@ -295,6 +295,6 @@ final class SecretsInStackTracesTest extends TestCase
 
     private function describe(ReflectionMethod $method): string
     {
-        return substr($method->getDeclaringClass()->getName(), strlen(self::NAMESPACE)).'::'.$method->getName().'()';
+        return substr($method->getDeclaringClass()->getName(), strlen(self::ROOT_NAMESPACE)).'::'.$method->getName().'()';
     }
 }

@@ -1,6 +1,7 @@
 name: integration
 
-# Runs the integration suite against real Znuny instances in Docker, see tests/Integration/README.md.
+# Runs the integration suite against real Znuny instances, built in Docker from Znuny's release
+# tarballs, see tests/Integration/README.md.
 
 on:
   push:
@@ -19,7 +20,7 @@ on:
       - 'composer.json'
       - '.github/workflows/integration.yml'
   schedule:
-    # Mondays: notices new Znuny images and dependency releases.
+    # Mondays: notices new releases of the dependencies and of the packages Znuny runs on.
     - cron: '17 4 * * 1'
   workflow_dispatch:
 
@@ -37,10 +38,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        znuny: ['6.5.26', '7.0.19', '7.1.7', '7.2.3', '7.3.8']
+        znuny: ['6.5.27', '7.0.19', '7.1.7', '7.2.3', '7.3.8', '7.5.2']
         timezone: ['UTC']
         include:
-          - znuny: '7.3.8'
+          - znuny: '7.5.2'
             timezone: 'Europe/Berlin'
 
     name: Znuny ${{ matrix.znuny }} (${{ matrix.timezone }})
@@ -57,29 +58,22 @@ jobs:
       - name: Install dependencies
         run: composer update --prefer-dist --no-interaction
 
-      - name: Start Znuny
+      # setup.sh writes the ZNUNY_INTEGRATION_* variables of this Znuny to GITHUB_ENV: the URL
+      # path differs between Znuny 6 and 7.
+      - name: Build and start Znuny
         run: tests/Integration/docker/setup.sh
         env:
-          ZNUNY_IMAGE: cygnusnetworks/znuny:${{ matrix.znuny }}
+          ZNUNY_VERSION: ${{ matrix.znuny }}
           ZNUNY_OTRS_TIMEZONE: ${{ matrix.timezone }}
 
+      # Znuny must run in the time zone of this job, and no test may be skipped: without the
+      # variables of setup.sh the suite would skip itself.
       - name: Run the integration suite
-        run: vendor/bin/phpunit --testsuite Integration
+        run: |
+          test "$ZNUNY_INTEGRATION_TIMEZONE" = "$TIMEZONE"
+          vendor/bin/phpunit --testsuite Integration --fail-on-skipped
         env:
-          ZNUNY_INTEGRATION_URL: http://localhost:8080/otrs/nph-genericinterface.pl/Webservice/GenericTicketConnectorREST
-          ZNUNY_INTEGRATION_CLASSIC_URL: http://localhost:8080/otrs/nph-genericinterface.pl/Webservice/GenericTicketConnectorRESTClassic
-          ZNUNY_INTEGRATION_OPERATION_NAME_URL: http://localhost:8080/otrs/nph-genericinterface.pl/Webservice/OperationNameREST
-          ZNUNY_INTEGRATION_TIME_ACCOUNTING_URL: http://localhost:8080/otrs/nph-genericinterface.pl/Webservice/TimeAccountingREST
-          ZNUNY_INTEGRATION_OUT_OF_OFFICE_URL: http://localhost:8080/otrs/nph-genericinterface.pl/Webservice/OutOfOffice
-          ZNUNY_INTEGRATION_ALL_OPERATIONS_URL: http://localhost:8080/otrs/nph-genericinterface.pl/Webservice/AllOperationsREST
-          ZNUNY_INTEGRATION_USERNAME: api-agent
-          ZNUNY_INTEGRATION_PASSWORD: api-secret
-          ZNUNY_INTEGRATION_ADMIN_USERNAME: api-admin
-          ZNUNY_INTEGRATION_ADMIN_PASSWORD: admin-secret
-          ZNUNY_INTEGRATION_CUSTOMER_USER: jane
-          ZNUNY_INTEGRATION_CUSTOMER_PASSWORD: jane-secret
-          ZNUNY_INTEGRATION_WEBHOOK_LISTEN: 0.0.0.0:8099
-          ZNUNY_INTEGRATION_TIMEZONE: ${{ matrix.timezone }}
+          TIMEZONE: ${{ matrix.timezone }}
 
       - name: Show the Znuny log
         if: failure()
