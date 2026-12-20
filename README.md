@@ -2,7 +2,7 @@
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/itsjustvita/laravel-znuny.svg?style=flat-square)](https://packagist.org/packages/itsjustvita/laravel-znuny)
 [![Tests](https://img.shields.io/github/actions/workflow/status/itsjustvita/laravel-znuny/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/itsjustvita/laravel-znuny/actions/workflows/tests.yml)
-[![Znuny 6.5 to 7.3](https://img.shields.io/github/actions/workflow/status/itsjustvita/laravel-znuny/integration.yml?branch=main&label=znuny%206.5%20to%207.3&style=flat-square)](https://github.com/itsjustvita/laravel-znuny/actions/workflows/integration.yml)
+[![Znuny 6.5 to 7.5](https://img.shields.io/github/actions/workflow/status/itsjustvita/laravel-znuny/integration.yml?branch=main&label=znuny%206.5%20to%207.5&style=flat-square)](https://github.com/itsjustvita/laravel-znuny/actions/workflows/integration.yml)
 [![Total Downloads](https://img.shields.io/packagist/dt/itsjustvita/laravel-znuny.svg?style=flat-square)](https://packagist.org/packages/itsjustvita/laravel-znuny)
 [![PHP Version](https://img.shields.io/packagist/php-v/itsjustvita/laravel-znuny.svg?style=flat-square)](https://packagist.org/packages/itsjustvita/laravel-znuny)
 [![License](https://img.shields.io/packagist/l/itsjustvita/laravel-znuny.svg?style=flat-square)](https://packagist.org/packages/itsjustvita/laravel-znuny)
@@ -38,7 +38,7 @@ Works out of the box with the **GenericTicketConnectorREST** example web service
 
 ## What this package covers
 
-The package has a typed method for an operation if, and only if, Znuny ships that operation. Znuny 6.5 to 7.3 ship ten, and CI runs each of them against a real Znuny of every supported version:
+The package has a typed method for an operation if, and only if, Znuny ships that operation. Znuny 6.5 to 7.5 ship ten, and CI runs each of them against a real Znuny of every supported version:
 
 | Znuny operation | Method | Web service Znuny ships it in | Needs |
 |---|---|---|---|
@@ -51,9 +51,9 @@ Everything else, such as operations of Znuny add-ons or your own, goes through [
 
 ## Requirements
 
-- PHP 8.3, 8.4 or 8.5
+- PHP 8.3, 8.4, 8.5 or 8.6; CI tests PHP 8.6 with Laravel 13
 - Laravel 12 or 13
-- Znuny 6.5 or 7.x with a Generic Interface web service that has a REST provider. Every change is tested against real Znuny 6.5, 7.0, 7.1, 7.2 and 7.3 instances. Znuny 6.0 and OTRS 6 are not tested, but known to work with `'auth_transport' => 'payload'` (they do not read authentication headers) and, for their example web service, `'routes' => 'generic-ticket-connector-classic'`.
+- Znuny 6.5 or 7.x with a Generic Interface web service that has a REST provider. Every change is tested against real Znuny 6.5, 7.0, 7.1, 7.2, 7.3 and 7.5 instances. Znuny 6.0 and OTRS 6 are not tested, but known to work with `'auth_transport' => 'payload'` (they do not read authentication headers) and, for their example web service, `'routes' => 'generic-ticket-connector-classic'`.
 
 These are the versions CI tests. See [Stability](#stability) for what happens when one of them is no longer supported by its maker.
 
@@ -65,7 +65,7 @@ php artisan vendor:publish --tag=znuny-config
 ```
 
 ```dotenv
-ZNUNY_BASE_URL=https://znuny.example.com/otrs/nph-genericinterface.pl/Webservice/GenericTicketConnectorREST
+ZNUNY_BASE_URL=https://znuny.example.com/znuny/nph-genericinterface.pl/Webservice/GenericTicketConnectorREST
 ZNUNY_USERNAME=api-agent
 ZNUNY_PASSWORD=secret
 ```
@@ -86,8 +86,8 @@ The command checks the login, the routes and the [time zone](#time-zone) setting
      php artisan znuny:webservice --output=znuny-webservice.yml
      ```
 
-     and import it under **Admin → Web Services → Add Web Service → Import web service**, or on the Znuny server with `bin/otrs.Console.pl Admin::WebService::Add --name GenericTicketConnectorREST --source-path znuny-webservice.yml`. CI imports generated definitions into Znuny 6.5, 7.0, 7.1, 7.2 and 7.3. Add `--also=TimeAccountingGet --also=OutOfOffice` to get those two operations into the same web service; see [Time accounting](#time-accounting) and [Out of office](#out-of-office).
-2. Keep the name `GenericTicketConnectorREST` or choose your own. The base URL is `https://<host>/otrs/nph-genericinterface.pl/Webservice/<name>`; use your installation's script alias if it is not `/otrs/`.
+     and import it under **Admin → Web Services → Add Web Service → Import web service**, or on the Znuny server with `bin/znuny.Console.pl Admin::WebService::Add --name GenericTicketConnectorREST --source-path znuny-webservice.yml` (the script is `bin/otrs.Console.pl` before Znuny 7.5). CI imports generated definitions into Znuny 6.5, 7.0, 7.1, 7.2, 7.3 and 7.5. Add `--also=TimeAccountingGet --also=OutOfOffice` to get those two operations into the same web service; see [Time accounting](#time-accounting) and [Out of office](#out-of-office).
+2. Keep the name `GenericTicketConnectorREST` or choose your own. The base URL is `https://<host>/znuny/nph-genericinterface.pl/Webservice/<name>`. Znuny 6 answers under `/otrs/` instead of `/znuny/`, and so does a Znuny 7 whose web server kept that script alias.
 3. Create an agent for the API and give it permissions on the queues it needs.
 
 Web services that were set up from the older example in `development/webservices/` (they search with `GET /Ticket`) need `'routes' => 'generic-ticket-connector-classic'`. `php artisan znuny:test-connection` tells you whether the routes match.
@@ -131,7 +131,7 @@ A connection can also set `retries`, `retry_delay` (milliseconds), `batch_size` 
 ],
 ```
 
-Accepted are `proxy`, `cert`, `ssl_key`, `headers`, `auth`, `force_ip_resolve` and `version`; `http.options` sets them for all connections, and a connection's own options replace those key by key. An option that is null or blank is not set, so `'cert' => env('ZNUNY_CLIENT_CERT')` is no certificate where the variable is missing; in a connection it removes the global option of that name. Any other option is rejected: certificate verification and the timeouts are only changed through `verify_ssl`, `timeout` and `connect_timeout`. The authentication headers (`X-OTRS-Header-UserLogin`, `-CustomerUserLogin`, `-Password`, `-SessionID`) and `Content-Type` cannot be configured: the package sets them, and Znuny reads the authentication headers over the request body. `cert` and `ssl_key` must name files that exist; that is checked when the connection is built.
+Accepted are `proxy`, `cert`, `ssl_key`, `headers`, `auth`, `force_ip_resolve` and `version`; `http.options` sets them for all connections, and a connection's own options replace those key by key. An option that is null or blank is not set, so `'cert' => env('ZNUNY_CLIENT_CERT')` is no certificate where the variable is missing; in a connection it removes the global option of that name. Any other option is rejected: certificate verification and the timeouts are only changed through `verify_ssl`, `timeout` and `connect_timeout`. The authentication headers (`X-OTRS-Header-UserLogin`, `-CustomerUserLogin`, `-Password`, `-SessionID`, and the same four as `X-ZNUNY-Header-*`) and `Content-Type` cannot be configured: the package sends the authentication and the content type itself, and Znuny reads the authentication headers over the request body. `cert` and `ssl_key` must name files that exist; that is checked when the connection is built.
 
 **A setting that is null or blank counts as not set and takes its default.** An empty variable in `.env`, such as `ZNUNY_TIMEOUT=`, therefore never means 0 or "off". Switches read `false`, `"false"`, `"off"`, `"no"` and `0` as off. Two settings differ: `search_limit` is switched off with `null` (`ZNUNY_SEARCH_LIMIT=null`), while a blank value is the default of 500; and a blank `webhooks.auth.type` rejects every webhook, so that the endpoint cannot open by accident.
 
@@ -166,7 +166,9 @@ For `GET` routes the parameters go into the query string the way Znuny parses it
 | `user_type` | `agent` (`UserLogin`) or `customer` (`CustomerUserLogin`) | `agent` |
 | `auth_transport` | `auto`: `X-OTRS-Header-*` headers for `GET` routes, request data otherwise. `payload`: always in the request data. `headers`: always as headers. | `auto` |
 
-Headers keep session IDs and passwords out of URLs and access logs. They need Znuny 6.5 or newer; on older versions use `payload`.
+Headers keep session IDs and passwords out of URLs and access logs. They need Znuny 6.5 or newer; on older versions use `payload`. Znuny 7.5 reads the headers as `X-ZNUNY-Header-*` too; the package sends `X-OTRS-Header-*`, which every version reads.
+
+A connection with `user_type` `customer` acts as that customer user. From 6.5.27 and 7.5.1, Znuny refuses a customer's `TicketCreate` or `TicketUpdate` that names an owner, a responsible agent or a lock, and a `TicketCreate` with a pending time; the package reports that as a `ZnunyValidationException`. Znuny also makes the customer the ticket's customer user, writes the article as sent by them and visible to them, and ignores `Cc`, `Bcc` and `ArticleSend`.
 
 Znuny binds a session to the IP address that created it and deletes it when another address uses it. The package therefore keeps one session per host name, so servers and workers that share a cache store do not invalidate each other's session.
 
@@ -179,7 +181,7 @@ Znuny binds a session to the IP address that created it and deletes it when anot
 'timezone' => env('ZNUNY_TIMEZONE', 'UTC'),
 ```
 
-Znuny reads search dates and returns dates in its `OTRSTimeZone` (Admin → System Configuration), whatever the time zone of your app is. It is `UTC` unless an administrator changed it. If your Znuny uses another time zone, set `ZNUNY_TIMEZONE` to the name Znuny shows, for example `Europe/Berlin`; otherwise dates and date filters are off by Znuny's UTC offset. Offsets and abbreviations that Znuny does not offer, such as `+02:00` or `CEST`, are rejected because they ignore daylight saving time; the legacy names `CET`, `EET`, `MET`, `WET`, `EST`, `MST` and `HST` are replaced by their region, for example `CET` by `Europe/Brussels`. A connection can override the value with its own `timezone` key.
+Znuny reads search dates and returns dates in its own time zone, whatever the time zone of your app is: the setting `ZnunyTimeZone` under Admin → System Configuration, called `OTRSTimeZone` before Znuny 7.5. It is `UTC` unless an administrator changed it. If your Znuny uses another time zone, set `ZNUNY_TIMEZONE` to the name Znuny shows, for example `Europe/Berlin`; otherwise dates and date filters are off by Znuny's UTC offset. Offsets and abbreviations that Znuny does not offer, such as `+02:00` or `CEST`, are rejected because they ignore daylight saving time; the legacy names `CET`, `EET`, `MET`, `WET`, `EST`, `MST` and `HST` are replaced by their region, for example `CET` by `Europe/Brussels`. A connection can override the value with its own `timezone` key.
 
 `php artisan znuny:test-connection` checks the setting against the dates Znuny returns. It compares the UTC offsets for the newest ticket and, if they exist, for tickets from about four and eight months ago, and fails with a hint if they differ.
 
@@ -406,7 +408,7 @@ Znuny ships this operation in a web service of its own, **TimeAccountingREST** (
 ```php
 // 1. A second connection to Znuny's web service. It has no session route, so it sends the credentials.
 'time-accounting' => [
-    'base_url' => 'https://znuny.example.com/otrs/nph-genericinterface.pl/Webservice/TimeAccountingREST',
+    'base_url' => 'https://znuny.example.com/znuny/nph-genericinterface.pl/Webservice/TimeAccountingREST',
     'username' => env('ZNUNY_USERNAME'),
     'password' => env('ZNUNY_PASSWORD'),
     'auth'     => 'credentials',
@@ -609,7 +611,7 @@ Every exception carries `getOperation()`, `getErrorCode()`, `getConnection()`, `
 
 | Symptom | Cause and fix |
 |---|---|
-| Dates are off by one or more hours, or date filters miss tickets | The `timezone` setting does not match Znuny's `OTRSTimeZone`. Set `ZNUNY_TIMEZONE`; `php artisan znuny:test-connection` tells you whether it is right. See [Time zone](#time-zone). |
+| Dates are off by one or more hours, or date filters miss tickets | The `timezone` setting does not match Znuny's time zone (`ZnunyTimeZone`, before Znuny 7.5 `OTRSTimeZone`). Set `ZNUNY_TIMEZONE`; `php artisan znuny:test-connection` tells you whether it is right. See [Time zone](#time-zone). |
 | `ZnunyRouteNotFoundException` | The routes of the connection do not match the web service. `php artisan znuny:routes` prints the routes the package uses; pick the matching preset or map the routes. See [Routes](#routes). |
 | `ZnunyConnectionException` with "Empty reply from server" | The web service named in `base_url` does not exist in Znuny. |
 | `ZnunyAccessDeniedException` for a ticket that does not exist | Znuny checks permissions before existence, so a missing ticket is reported as access denied. |
@@ -695,7 +697,7 @@ The package follows [semantic versioning](https://semver.org). From 1.0 on, a re
 - A deprecation is announced at least one minor release before the removal, with `@deprecated`, a deprecation notice and an entry in [UPGRADE.md](UPGRADE.md).
 - Support for a version of PHP, Laravel or Znuny that its maker no longer supports can end in a minor release; the CHANGELOG names it, and Composer keeps your application on the last release that fits it.
 - Fixes go into the latest 1.x release. There is no long-term support branch.
-- CI tests PHP 8.3 to 8.5, Laravel 12 and 13, and Znuny 6.5, 7.0, 7.1, 7.2 and 7.3.
+- CI tests PHP 8.3 to 8.6, Laravel 12 and 13, and Znuny 6.5, 7.0, 7.1, 7.2, 7.3 and 7.5.
 
 ## Upgrading
 
