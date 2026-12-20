@@ -8,7 +8,7 @@ use DateTimeZone;
 /**
  * Compares the time zone of a connection with the one Znuny actually uses.
  *
- * A TicketGet row carries "Created" (wall-clock time in Znuny's OTRSTimeZone) and "Age"
+ * A TicketGet row carries "Created" (wall-clock time in Znuny's time zone) and "Age"
  * (the real number of seconds since then). Together they reveal Znuny's UTC offset.
  *
  * @internal Not covered by the package's stability promise.

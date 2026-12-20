@@ -53,7 +53,7 @@ final readonly class Ticket
      * "Articles" list or a single "Article" hash; dynamic fields as "DynamicField" list or
      * flat "DynamicField_<Name>" keys; "CustomerUser" as login or customer data hash.
      *
-     * @param  string  $timezone  Znuny's OTRSTimeZone, in which it returns dates
+     * @param  string  $timezone  Znuny's time zone, in which it returns dates
      * @param  array<string, mixed>  $data
      */
     public static function fromZnunyResponse(array $data, string $timezone = 'UTC'): self

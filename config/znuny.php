@@ -15,7 +15,8 @@ return [
     | Connections
     |--------------------------------------------------------------------------
     |
-    | base_url        https://<host>/otrs/nph-genericinterface.pl/Webservice/<Name>
+    | base_url        https://<host>/znuny/nph-genericinterface.pl/Webservice/<Name>, with
+    |                 /otrs/ in place of /znuny/ for Znuny 6 and installations that kept it
     | routes          A preset ("generic-ticket-connector" = the GenericTicketConnectorREST
     |                 example Znuny ships, "generic-ticket-connector-classic" = the older
     |                 development example, "operation-name" = POST /<Operation>) or an array of
@@ -48,9 +49,10 @@ return [
     ],
 
     /*
-    | Znuny's OTRSTimeZone (System Configuration), "UTC" unless an administrator changed
-    | it. Search dates are sent and returned dates are read in this time zone, whatever
-    | the time zone of your app is. A connection can override it with its own "timezone".
+    | Znuny's time zone: the setting ZnunyTimeZone in its System Configuration, called
+    | OTRSTimeZone before Znuny 7.5. It is "UTC" unless an administrator changed it. Search
+    | dates are sent and returned dates are read in this time zone, whatever the time zone
+    | of your app is. A connection can override it with its own "timezone".
     */
 
     'timezone' => env('ZNUNY_TIMEZONE', 'UTC'),

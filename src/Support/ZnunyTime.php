@@ -14,7 +14,7 @@ use DateTimeZone;
 final class ZnunyTime
 {
     /**
-     * A point in time as "Y-m-d H:i:s" in the given time zone, which is Znuny's OTRSTimeZone.
+     * A point in time as "Y-m-d H:i:s" in the given time zone, which is Znuny's.
      */
     public static function dateTime(DateTimeInterface $date, string $timezone): string
     {

@@ -87,6 +87,8 @@ final class CommandsTest extends TestCase
         $this->artisan('znuny:test-connection')
             ->expectsOutputToContain('Znuny returns dates in UTC+01:00, but the time zone [UTC] of this connection is UTC+00:00')
             ->expectsOutputToContain('ZNUNY_TIMEZONE')
+            // The setting has had two names.
+            ->expectsOutputToContain('ZnunyTimeZone (OTRSTimeZone before Znuny 7.5)')
             ->assertExitCode(1);
     }
 

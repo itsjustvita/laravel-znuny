@@ -67,7 +67,7 @@ trait HasAttributes
     }
 
     /**
-     * Znuny returns dates as "Y-m-d H:i:s" in its OTRSTimeZone, not in the app's time zone.
+     * Znuny returns dates as "Y-m-d H:i:s" in its time zone, not in the app's time zone.
      */
     protected static function optionalDate(mixed $value, string $timezone): ?CarbonImmutable
     {

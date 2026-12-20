@@ -34,7 +34,7 @@ final readonly class ConnectionConfig
     public const HTTP_OPTIONS = ['proxy', 'cert', 'ssl_key', 'headers', 'auth', 'force_ip_resolve', 'version'];
 
     /**
-     * Zone names Znuny offers for OTRSTimeZone that PHP reads as fixed offsets without
+     * Zone names Znuny offers for its time zone that PHP reads as fixed offsets without
      * daylight saving time, mapped to the regions the time zone database links them to.
      */
     private const LEGACY_TIMEZONES = [
@@ -187,8 +187,9 @@ final readonly class ConnectionConfig
     }
 
     /**
-     * Znuny's OTRSTimeZone: the time zone of the dates Znuny reads and returns. The
-     * connection's own value wins over the global one; without either it is UTC, Znuny's default.
+     * Znuny's time zone, its setting ZnunyTimeZone (OTRSTimeZone before Znuny 7.5): the time
+     * zone of the dates Znuny reads and returns. The connection's own value wins over the
+     * global one; without either it is UTC, Znuny's default.
      *
      * @internal
      */
@@ -217,7 +218,7 @@ final readonly class ConnectionConfig
 
         if (! $valid) {
             throw new ZnunyConfigurationException(sprintf(
-                "Znuny connection [%s] has invalid [timezone] value [%s]. Use the IANA name of Znuny's OTRSTimeZone, e.g. UTC or Europe/Berlin; abbreviations and offsets are not supported.",
+                "Znuny connection [%s] has invalid [timezone] value [%s]. Use the IANA name of Znuny's time zone, e.g. UTC or Europe/Berlin, as its setting ZnunyTimeZone (OTRSTimeZone before Znuny 7.5) shows it; abbreviations and offsets are not supported.",
                 $connection,
                 $value,
             ));
@@ -341,7 +342,9 @@ final readonly class ConnectionConfig
      * Headers must map names to values, and must not be ones the package sets itself. Znuny
      * copies the X-OTRS-Header-* authentication headers into the request, over its body, so
      * a configured one would replace the authentication the package sends in the body of
-     * POST, PATCH and DELETE requests. The content type belongs to the request body.
+     * POST, PATCH and DELETE requests. Znuny 7.5 reads them as X-ZNUNY-Header-* too, and
+     * those replace the X-OTRS-Header-* ones the package sends as well. The content type
+     * belongs to the request body.
      */
     private static function checkHeaders(string $connection, #[SensitiveParameter] mixed $headers): void
     {
@@ -351,7 +354,13 @@ final readonly class ConnectionConfig
             );
         }
 
-        $own = [...array_map(strtolower(...), array_values(RequestBuilder::AUTH_HEADERS)), 'content-type'];
+        $authentication = [];
+
+        foreach (array_keys(RequestBuilder::AUTH_HEADERS) as $key) {
+            foreach (RequestBuilder::AUTH_HEADER_PREFIXES as $prefix) {
+                $authentication[] = strtolower($prefix.$key);
+            }
+        }
 
         foreach (array_keys($headers) as $header) {
             if (! is_string($header)) {
@@ -360,9 +369,16 @@ final readonly class ConnectionConfig
                 );
             }
 
-            if (in_array(strtolower($header), $own, true)) {
+            if (strtolower($header) === 'content-type') {
                 throw new ZnunyConfigurationException(
                     "Znuny connection [{$connection}] cannot set the header [{$header}] in [options]: the package sets it itself."
+                );
+            }
+
+            if (in_array(strtolower($header), $authentication, true)) {
+                throw new ZnunyConfigurationException(
+                    "Znuny connection [{$connection}] cannot set the header [{$header}] in [options]: "
+                    .'Znuny reads the authentication from it, and the package sends that itself.'
                 );
             }
         }
